@@ -1,0 +1,39 @@
+meta {
+  name: Create Case
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/cases
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Tenant-ID: {{tenantId}}
+}
+
+body:json {
+  {
+    "title": "Smith vs. Johnson",
+    "description": "Contract dispute case - Q1 2026"
+  }
+}
+
+docs {
+  # Create Case
+
+  Creates a new case scoped to the given tenant.
+
+  ## Headers
+  - `X-Tenant-ID` — tenant this case belongs to
+
+  ## Body
+  - `title` — case title
+  - `description` — optional description
+
+  ## Response
+  - `200 OK` — created Case object
+}

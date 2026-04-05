@@ -1,0 +1,35 @@
+meta {
+  name: Create Tenant
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/tenants
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Ajay Law Firm",
+    "email": "admin@ajaylawfirm.com"
+  }
+}
+
+docs {
+  # Create Tenant
+
+  Creates a new tenant (law firm) in the system.
+
+  ## Body
+  - `name` — display name of the law firm
+  - `email` — admin email for the tenant
+
+  ## Response
+  - `200 OK` — created Tenant object with `id`
+}

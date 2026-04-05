@@ -1,0 +1,38 @@
+meta {
+  name: Upload PDF
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/documents/upload
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-Tenant-ID: {{tenantId}}
+}
+
+body:multipart-form {
+  file: @file(/path/to/your/document.pdf)
+}
+
+docs {
+  # Upload PDF
+
+  Uploads a PDF file and triggers the full ingestion pipeline:
+  1. Extract text paragraphs (PDFBox)
+  2. Extract tables (Tabula)
+  3. Merge & sort all elements by page/order
+  4. Embed and store in ChromaDB
+
+  ## Headers
+  - `X-Tenant-ID` — the tenant this document belongs to (required for multi-tenancy)
+
+  ## Body
+  - `file` — the PDF file to upload (multipart/form-data)
+
+  ## Response
+  - `200 OK` — "Document ingestion started"
+}

@@ -1,0 +1,110 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792]
+   /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+
+4 0 obj
+<< /Length 1200 >>
+stream
+BT
+/F1 14 Tf
+50 750 Td
+(STANDARD VENDOR AGREEMENT) Tj
+0 -30 Td
+/F1 11 Tf
+(This Vendor Agreement is entered into between Apex Law Firm and TechVendor Inc.) Tj
+0 -20 Td
+(Effective Date: January 1, 2024) Tj
+0 -40 Td
+/F1 12 Tf
+(1. SERVICES) Tj
+0 -20 Td
+/F1 11 Tf
+(The Vendor shall provide legal research software and AI-powered document) Tj
+0 -15 Td
+(analysis services as described in Schedule A.) Tj
+0 -40 Td
+/F1 12 Tf
+(2. PAYMENT TERMS) Tj
+0 -20 Td
+/F1 11 Tf
+(Client shall pay monthly subscription fee of INR 50,000. Invoices are due) Tj
+0 -15 Td
+(within 30 days of receipt. Late payments attract 2% monthly interest.) Tj
+0 -40 Td
+/F1 12 Tf
+(3. CONFIDENTIALITY) Tj
+0 -20 Td
+/F1 11 Tf
+(Both parties agree to maintain strict confidentiality of all shared information.) Tj
+0 -15 Td
+(Confidential data shall not be disclosed to third parties without written consent.) Tj
+0 -15 Td
+(This obligation survives termination for a period of 5 years.) Tj
+0 -40 Td
+/F1 12 Tf
+(4. INTELLECTUAL PROPERTY) Tj
+0 -20 Td
+/F1 11 Tf
+(All work product created under this agreement shall be owned by the Client.) Tj
+0 -15 Td
+(Vendor retains rights to pre-existing intellectual property.) Tj
+0 -40 Td
+/F1 12 Tf
+(5. LIABILITY) Tj
+0 -20 Td
+/F1 11 Tf
+(Vendor liability is limited to the total fees paid in the preceding 3 months.) Tj
+0 -15 Td
+(Neither party is liable for indirect or consequential damages.) Tj
+0 -40 Td
+/F1 12 Tf
+(6. GOVERNING LAW) Tj
+0 -20 Td
+/F1 11 Tf
+(This agreement is governed by the laws of India. Disputes shall be resolved) Tj
+0 -15 Td
+(through arbitration in Mumbai under the Arbitration Act 1996.) Tj
+0 -40 Td
+/F1 12 Tf
+(7. TERMINATION) Tj
+0 -20 Td
+/F1 11 Tf
+(Either party may terminate this agreement with 30 days written notice.) Tj
+0 -15 Td
+(Termination for cause is immediate upon material breach not cured in 15 days.) Tj
+0 -15 Td
+(Upon termination all outstanding payments become immediately due.) Tj
+0 -15 Td
+(Vendor must return or destroy all client data within 10 business days.) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+
+xref
+0 6
+0000000000 65535 f
+0000000009 00000 n
+0000000058 00000 n
+0000000115 00000 n
+0000000266 00000 n
+0000001518 00000 n
+
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1601
+%%EOF

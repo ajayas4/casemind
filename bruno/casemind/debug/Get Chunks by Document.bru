@@ -1,0 +1,36 @@
+meta {
+  name: Get Chunks by Document
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/chunks/{{docId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-Tenant-ID: {{tenantId}}
+}
+
+vars {
+  docId: your-document-id-here
+}
+
+docs {
+  # Get Chunks by Document (Debug)
+
+  Returns all stored chunks for a given document ID.
+  Useful for debugging ingestion — verifying that text and table
+  elements were correctly chunked and persisted.
+
+  ## Headers
+  - `X-Tenant-ID` — tenant scope
+
+  ## Path Params
+  - `docId` — ID of the document to inspect
+
+  ## Response
+  - `200 OK` — array of Chunk objects (content, page, type, embedding_id)
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Query Case
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/query
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Tenant-ID: {{tenantId}}
+}
+
+body:json {
+  {
+    "question": "What are the key obligations mentioned in the contract?",
+    "caseId": "case-001",
+    "topK": 5
+  }
+}
+
+docs {
+  # Query Case (RAG)
+
+  Submits a natural language question against documents in a case.
+
+  Pipeline:
+  1. Query is embedded via OpenAI
+  2. ChromaDB is searched (filtered by tenant_id + case_id)
+  3. Top K relevant chunks retrieved
+  4. Prompt built: query + context → sent to LLM
+  5. Answer returned
+
+  ## Headers
+  - `X-Tenant-ID` — ensures results are scoped to this tenant only
+
+  ## Body
+  - `question` — natural language question
+  - `caseId` — which case to search within
+  - `topK` — number of chunks to retrieve (default 5)
+
+  ## Response
+  - `200 OK` — AI-generated answer string
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Get Cases
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/cases
+  body: none
+  auth: none
+}
+
+headers {
+  X-Tenant-ID: {{tenantId}}
+}
+
+params:query {
+  page: 0
+  size: 10
+}
+
+docs {
+  # Get Cases
+
+  Returns all cases belonging to the given tenant, with pagination.
+
+  ## Headers
+  - `X-Tenant-ID` — filters cases to this tenant only
+
+  ## Query Params
+  - `page` — page index (0-based)
+  - `size` — page size (default 10)
+
+  ## Response
+  - `200 OK` — paginated list of Case objects
+}

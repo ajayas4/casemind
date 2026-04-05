@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+ragas
+pandas
+datasets
+openai
