@@ -1,232 +1,107 @@
-# CaseMind
+# CaseMind: AI-Powered Legal Document Intelligence
 
-CaseMind is a Spring Boot-based **RAG (Retrieval-Augmented Generation)** application that ingests PDF documents, extracts structured content (text and tables), stores it in PostgreSQL, and leverages ChromaDB as a vector store with OpenAI for AI-powered document retrieval and querying.
+CaseMind is a production-ready **RAG (Retrieval-Augmented Generation)** platform designed for law firms. It securely ingests, extracts, and indexes complex PDF documents (text and tables), enabling high-precision legal querying with a full **RAGAS Evaluation** observability layer.
 
 ---
 
-## Tech Stack
+## 🚀 Key Features
+
+- **Multi-Tenant Architecture**: Complete data isolation with 3-tier role-based access control (Super Admin, Tenant Admin, User).
+- **RAG Evaluation Dashboard**: Real-time monitoring of pipeline quality using **RAGAS** metrics (Faithfulness, Relevancy, Precision).
+- **Advanced Ingestion**: Structured extraction of both text and complex grid tables from legal PDFs.
+- **Milvus Vector Store**: High-performance vector embeddings for instant retrieval across large case histories.
+- **Premium UI**: Modern dark-themed dashboard for case management and quality reporting.
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Language | Java 17 |
-| Framework | Spring Boot 3.5.13 |
-| AI Framework | Spring AI 1.1.4 |
-| LLM | OpenAI |
-| Vector Store | ChromaDB 0.5.0 |
-| Relational DB | PostgreSQL 15 |
-| PDF Processing | Apache PDFBox 3.0.2 |
-| Build Tool | Maven |
-| Containerization | Docker Compose |
+| **Core** | Java 21 (LTS) |
+| **Framework** | Spring Boot 3.4.3 |
+| **Vector Store** | Milvus 2.4.x |
+| **Relational DB** | PostgreSQL 15+ |
+| **Eval Service** | Python (FastAPI + Ragas) |
+| **LLM / Embeddings** | OpenAI (GPT-4o, text-embedding-3-small) |
+| **Frontend** | React + Vite + Tailwind CSS |
 
 ---
 
-## Architecture Overview
+## 🏗️ Architecture
 
-```
-PDF Upload (REST API)
-        │
-        ▼
-PdfExtractionService
-  ├── extractText()   → paragraphs as DocumentElements
-  └── extractTables() → rows/cells as DocumentElements
-        │
-        ▼
-DocumentElement (type, content, page, order)
-        │
-        ├──▶ PostgreSQL  (persistent storage)
-        └──▶ ChromaDB    (vector embeddings → OpenAI RAG)
+```mermaid
+graph TD
+    UI[React Dashboard] -->|REST API| SB[Spring Boot Backend]
+    SB -->|Metadata| PG[(PostgreSQL)]
+    SB -->|Embeddings| MV[(Milvus Vector Store)]
+    SB -->|Eval Request| FS[FastAPI Eval Service]
+    FS -->|RAGAS Metrics| RAG[Ragas Framework]
+    RAG -->|Calculated Scores| FS
+    FS -->|JSON Response| SB
+    SB -->|Persisted Results| UI
 ```
 
 ---
 
-## Project Structure
+## 🔐 Security & Roles
 
-```
-casemind/
-├── src/
-│   └── main/
-│       ├── java/com/ai/casemind/
-│       │   ├── CasemindApplication.java       # Entry point
-│       │   ├── controller/
-│       │   │   └── DocumentController.java    # REST endpoints
-│       │   ├── model/
-│       │   │   └── DocumentElement.java       # Extracted content model
-│       │   └── service/
-│       │       ├── IngestionService.java      # Ingestion interface
-│       │       └── PdfExtractionService.java  # PDF extraction logic
-│       └── resources/
-│           └── application.properties
-├── docker-compose.yml
-├── pom.xml
-└── .env                                       # Local env variables (not committed)
-```
+CaseMind implements strict tenant-level isolation:
+
+1.  **ROLE_PLATFORM_ADMIN (Super Admin)**:
+    -   Universal observability of RAG performance across all tenants.
+    -   Global tenant and system configuration management.
+2.  **ROLE_TENANT_ADMIN**:
+    -   Firm-level user management and case invitations.
+    -   Tenant-specific document ingestion monitoring.
+3.  **ROLE_TENANT_USER**:
+    -   Document querying and analysis within assigned cases.
 
 ---
 
-## Prerequisites
+## 🏁 Getting Started
 
-- Java 17+
-- Maven 3.8+
+### 1. Prerequisites
 - Docker & Docker Compose
-- An OpenAI API key
+- Java 21 (Microsoft/OpenJDK)
+- Node.js 18+ (for Frontend)
+- OpenAI API Key
 
----
-
-## Getting Started
-
-### 1. Clone the repository
-
+### 2. Infrastructure Setup
 ```bash
-git clone https://github.com/your-org/casemind.git
-cd casemind
-```
-
-### 2. Configure environment variables
-
-Copy the `.env` file and fill in your OpenAI API key:
-
-```bash
-cp .env .env.local
-```
-
-The `.env` file contains:
-
-```env
-# OpenAI
-OPEN_AI_API_KEY=your-openai-api-key-here
-
-# PostgreSQL
-DB_URL=jdbc:postgresql://localhost:5432/ragdb
-DB_USERNAME=raguser
-DB_PASSWORD=ragpass
-
-# ChromaDB
-CHROMA_HOST=http://localhost
-CHROMA_PORT=8000
-```
-
-> **Note:** The `.env` file is gitignored. Never commit credentials to version control.
-
-### 3. Start infrastructure with Docker Compose
-
-```bash
+# Start Milvus, Postgres, and the Evaluation Service
 docker-compose up -d
 ```
 
-This starts:
-- **PostgreSQL** on port `5432` (DB: `ragdb`, User: `raguser`)
-- **ChromaDB** on port `8000` with persistent storage
+### 3. Backend Setup
+1.  Copy `.env.example` to `.env` and fill in your `OPENAI_API_KEY`.
+2.  Run the application:
+    ```bash
+    ./mvnw spring-boot:run
+    ```
 
-### 4. Run the application
-
-Export environment variables and run:
-
+### 4. Frontend Setup
 ```bash
-export $(cat .env | xargs)
-./mvnw spring-boot:run
+cd frontend
+npm install
+npm run dev
 ```
 
-Or if using IntelliJ IDEA, install the **EnvFile plugin** and point it to your `.env` file in the run configuration.
-
-The app starts on **http://localhost:8080**.
+The application will be available at **http://localhost:5173**.
 
 ---
 
-## API Reference
+## 📊 RAG Evaluation
 
-### Upload a PDF document
+CaseMind uses the **RAGAS (RAG Assessment)** framework to ensure reliability:
+- **Faithfulness**: Detects hallucinations by verifying the answer against the retrieved context.
+- **Answer Relevancy**: Measures how well the response addresses the user's specific query.
+- **Context Precision**: Evaluates the quality of search results from Milvus.
 
-```
-POST /api/documents/upload
-Content-Type: multipart/form-data
-```
-
-**Request:**
-
-| Field | Type | Description |
-|---|---|---|
-| `file` | `MultipartFile` | The PDF file to ingest |
-
-**Example (curl):**
-
-```bash
-curl -X POST http://localhost:8080/api/documents/upload \
-  -F "file=@/path/to/document.pdf"
-```
+> [!TIP]
+> Access the **Evaluation Report** from the Super Admin dashboard to view historical performance trends and drill down into specific case failures.
 
 ---
 
-## Data Model
-
-### `DocumentElement`
-
-Represents a single extracted unit from a PDF.
-
-| Field | Type | Description |
-|---|---|---|
-| `type` | `Enum` | `TEXT`, `TABLE`, or `IMAGE` |
-| `content` | `String` | Extracted content |
-| `page` | `int` | Page number in the source PDF |
-| `order` | `int` | Sequential order within the document |
-
----
-
-## Configuration Reference
-
-All configuration is in `src/main/resources/application.properties` and driven by environment variables:
-
-```properties
-# OpenAI
-spring.ai.openai.api-key=${OPEN_AI_API_KEY}
-
-# PostgreSQL
-spring.datasource.url=${DB_URL}
-spring.datasource.username=${DB_USERNAME}
-spring.datasource.password=${DB_PASSWORD}
-spring.datasource.driver-class-name=org.postgresql.Driver
-
-# JPA
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-
-# ChromaDB
-spring.ai.vectorstore.chroma.client.host=${CHROMA_HOST}
-spring.ai.vectorstore.chroma.client.port=${CHROMA_PORT}
-```
-
-> `ddl-auto=update` automatically manages schema changes. Set to `validate` or `none` in production.
-
----
-
-## Running Tests
-
-```bash
-./mvnw test
-```
-
----
-
-## Docker Services
-
-| Service | Image | Port | Purpose |
-|---|---|---|---|
-| `postgres-db` | `postgres:15` | `5432` | Relational database |
-| `chromadb` | `chromadb/chroma:0.5.0` | `8000` | Vector store for embeddings |
-
-To stop and remove containers:
-
-```bash
-docker-compose down
-```
-
-To also remove persistent volumes:
-
-```bash
-docker-compose down -v
-```
-
----
-
-## License
-
-This project is private and proprietary. All rights reserved.
+## 📄 License
+Private and Proprietary. Copyright © 2026.
